@@ -10,6 +10,19 @@ const ENTRY =
 const MIN_CHARS = 1;
 const MAX_CHARS = 140;
 
+// 140 is the bounty spec's gate for a one-line pitch (1-140 characters),
+// not an arbitrary limit — fail hard instead of writing an entry the
+// judge would reject for exceeding it.
+function assertWithinGate(text: string): void {
+  if (text.length > MAX_CHARS) {
+    throw new RangeError(
+      `entry is ${text.length} characters, over the 140-character gate`,
+    );
+  }
+}
+
+assertWithinGate(ENTRY);
+
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR ??
   join(dirname(fileURLToPath(import.meta.url)), "out");
